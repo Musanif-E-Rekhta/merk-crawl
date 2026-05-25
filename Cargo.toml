@@ -1,0 +1,74 @@
+[workspace]
+members = ["."]
+
+[workspace.package]
+edition = "2024"
+license = "CC0-1.0"
+publish = false
+repository = "https://github.com/Musanif-E-Rekhta/merk-crawl"
+version = "0.1.0"
+
+[workspace.dependencies]
+async-trait = { version = "0.1" }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "=4.5.37", features = ["derive", "env"] }
+dotenvy = { version = "0.15" }
+futures = { version = "0.3" }
+merk-blob-store = { path = "../merk-blob-store" }
+merk-events = { path = "../merk-events" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream", "gzip"] }
+scraper = { version = "0.20" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+sha2 = { version = "0.10" }
+thiserror = { version = "2" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "fs"] }
+tracing = { version = "0.1" }
+url = { version = "2" }
+
+[package]
+edition.workspace = true
+license.workspace = true
+name = "merk-crawl"
+publish.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+futures.workspace = true
+merk-blob-store.workspace = true
+merk-events.workspace = true
+reqwest.workspace = true
+scraper.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile = { version = "3" }
+tokio = { version = "1", features = ["full", "test-util"] }
+wiremock = { version = "0.6" }
+
+[[bin]]
+name = "merk-crawl"
+path = "src/bin/merk_crawl.rs"
+required-features = ["cli"]
+
+[features]
+default = []
+cli = ["dep:clap", "dep:dotenvy"]
+rekhta = []
+
+[dependencies.clap]
+workspace = true
+optional = true
+
+[dependencies.dotenvy]
+workspace = true
+optional = true
